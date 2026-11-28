@@ -1,0 +1,432 @@
+/* ==========================================================
+   TCC - GeoOrganiza | Sobre nós
+   Organização: variáveis > base > menu > conteúdo (imagem + texto)
+   > rodapé > blocos compartilhados > ajustes para telas menores
+   ========================================================== */
+
+/* ---------- Variáveis ---------- */
+:root {
+  --dd-cor-fundo: #ed7300;
+  --dd-cor-borda: #ed7300;
+  --dd-cor-texto: #f4f5f7;
+  --dd-cor-seta: #f4f5f7;
+  --dd-cor-fundo-hover: #ac6701;
+  --dd-cor-texto-hover: #ac6701;
+  --dd-raio-borda: 10px;
+  --dd-tamanho-fonte: 15px;
+  --dd-espacamento: 12px 14px;
+}
+
+/* ---------- Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: #e4d4a9; /* fundo bege também no "html", para nunca aparecer branco */
+}
+
+body {
+  background-color: #e4d4a9 !important; /* !important: garante a cor mesmo se outro CSS tentar mudar */
+  overflow-x: hidden;
+  overflow-y: scroll;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1 {
+  color: white;
+  font-family: 'Zilla Slab', serif;
+  text-shadow: 2px 8px 6px rgba(0, 0, 0, 0.5);
+  font-size: clamp(2.5rem, 9vw, 80px);
+  margin-top: clamp(40px, 10vw, 90px);
+}
+
+p {
+  color: #fff;
+  font-family: 'Noto Sans JP', sans-serif;
+  text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.562);
+  font-size: 18px;
+}
+
+img {
+  max-width: 100%;
+}
+
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- Menu superior ---------- */
+.navbar {
+  background-color: var(--dd-cor-borda) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgb(221, 126, 3);
+  padding: 1rem 2rem;
+}
+
+.navbar-brand {
+  font-family: 'Zilla Slab', serif !important;
+  font-weight: 900 !important;
+  font-size: 1.4rem !important;
+}
+
+.nav-link {
+  font-family: 'Noto Sans JP', sans-serif !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 10px;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: #ac6701 !important;
+}
+
+/* ---------- Menu "Rochas" (details) ---------- */
+.bloco {
+  position: relative;
+}
+
+.detalhes {
+  position: relative;
+  border: 1.5px solid var(--dd-cor-borda);
+  border-radius: var(--dd-raio-borda);
+  background: var(--dd-cor-fundo);
+}
+
+.detalhes summary {
+  list-style: none;
+  padding: var(--dd-espacamento);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--dd-tamanho-fonte);
+  color: var(--dd-cor-texto);
+}
+
+.detalhes summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:hover .detalhes__texto {
+  color: var(--dd-cor-texto-hover);
+}
+
+.detalhes__texto {
+  font-family: 'Noto Sans JP', sans-serif !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 10px;
+  color: #f4f5f7;
+  transition: color 0.15s ease;
+}
+
+.detalhes summary::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: var(--dd-cor-seta);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2'><path d='M5 7.5L10 12.5L15 7.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2'><path d='M5 7.5L10 12.5L15 7.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat center;
+  transition: transform 0.15s ease;
+}
+
+.detalhes[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* No computador: lista flutuando abaixo do botão */
+.detalhes__opcoes {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 240px;
+  border: 1px solid var(--dd-cor-borda);
+  border-radius: var(--dd-raio-borda);
+  background: var(--dd-cor-fundo);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  padding: 6px;
+  z-index: 20;
+}
+
+.detalhes__opcao,
+.opcao-exemplo {
+  display: block;
+  padding: 10px 12px;
+  border-radius: calc(var(--dd-raio-borda) - 4px);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: var(--dd-tamanho-fonte);
+  color: var(--dd-cor-texto);
+  text-decoration: none;
+}
+
+.detalhes__opcao {
+  cursor: pointer;
+}
+
+.detalhes__opcao:hover {
+  background: var(--dd-cor-fundo-hover);
+}
+
+/* Opções ainda sem página: aparência apagada e sem clique */
+.opcao-exemplo {
+  pointer-events: none;
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* ---------- Conteúdo: imagem centralizada + texto ---------- */
+.sobre {
+  flex: 1 0 auto;
+  width: 100%;
+  padding: clamp(24px, 5vw, 56px) clamp(12px, 3vw, 32px) clamp(32px, 6vw, 72px);
+}
+
+.sobre__imagem {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto clamp(20px, 4vw, 36px);
+}
+
+.sobre__imagem img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 560px);
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(59, 47, 20, 0.18);
+}
+
+.sobre__texto {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 44px);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(59, 47, 20, 0.18);
+}
+
+.sobre__texto h1 {
+  margin: 0 0 20px;
+  font-family: 'Zilla Slab', Georgia, serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  color: #b35500; /* laranja escuro: boa leitura sobre o branco */
+  text-shadow: none;
+}
+
+.sobre__texto p {
+  margin: 0 0 1.1em;
+  color: #3b2f14;
+  text-shadow: none;
+  font-size: clamp(1rem, 1.2vw + 0.8rem, 1.1rem);
+  line-height: 1.75;
+}
+
+.sobre__texto strong {
+  font-weight: 700;
+}
+
+.sobre__texto .sobre__fecho {
+  margin: 1.6em 0 0;
+  padding-left: 16px;
+  border-left: 4px solid var(--dd-cor-fundo);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape-japao {
+  background-color: var(--dd-cor-borda);
+  border-top: 2px solid #ee8f00;
+  padding: 15px 0 !important;
+  width: 100%;
+  z-index: 10;
+}
+
+.footer-logo {
+  font-family: 'Zilla Slab', serif;
+  font-weight: 900;
+  font-size: 1.2rem;
+  margin: 0;
+  color: white;
+}
+
+.footer-icon {
+  font-size: 1.3rem;
+  color: white;
+  margin-left: 20px;
+  transition: 0.3s;
+}
+
+.footer-icon:hover {
+  color: #ac6701;
+}
+
+.red {
+  color: #ac6701;
+}
+
+.creditos-assinatura {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.creditos-assinatura:hover {
+  color: #ac6701;
+}
+
+/* ---------- Botão e blocos extras ---------- */
+.titulo-planeta {
+  font-family: 'Zilla Slab', serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 10vw, 5.5rem);
+  color: #fff !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin-bottom: 10px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.5), 2px 2px 10px black;
+}
+
+.subtitulo-planeta {
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.btn-entrar {
+  display: inline-block;
+  margin-top: 50px;
+  padding: 12px 35px;
+  background-color: white;
+  color: var(--dd-cor-fundo);
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: 2px solid white;
+  transition: 0.3s ease;
+  pointer-events: auto;
+}
+
+.btn-entrar:hover {
+  background-color: var(--dd-cor-fundo);
+  color: white;
+  transform: scale(1.1);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 800px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.deco {
+  position: absolute;
+  width: 200px;
+  z-index: 1;
+}
+
+.deco-top-left { top: 60px; left: 60px; }
+.deco-top-right { top: 60px; right: 60px; }
+.deco-bottom-left { bottom: 60px; left: 60px; }
+.deco-bottom-right { bottom: 60px; right: 60px; }
+
+/* ==========================================================
+   AJUSTES PARA TELAS MENORES
+   ========================================================== */
+
+/* Tablet e celular: o menu vira "hambúrguer" (breakpoint do Bootstrap = 992px) */
+@media (max-width: 991.98px) {
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .navbar-nav {
+    padding: 8px 0;
+    gap: 4px;
+  }
+
+  .nav-link {
+    margin: 0;
+    padding: 10px 4px;
+  }
+
+  .bloco {
+    width: 100%;
+    margin: 4px 0;
+  }
+
+  /* Lista empurra o conteúdo em vez de flutuar sobre ele */
+  .detalhes__opcoes {
+    position: static;
+    min-width: 0;
+    margin: 0 0 6px;
+    box-shadow: none;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0;
+  }
+}
+
+/* Celular */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 560px;
+  }
+
+  .deco {
+    width: 90px;
+  }
+
+  .deco-top-left { top: 16px; left: 16px; }
+  .deco-top-right { top: 16px; right: 16px; }
+  .deco-bottom-left { bottom: 16px; left: 16px; }
+  .deco-bottom-right { bottom: 16px; right: 16px; }
+
+  .btn-entrar {
+    margin-top: 28px;
+    padding: 12px 28px;
+  }
+}
+
+/* Celulares bem pequenos */
+@media (max-width: 380px) {
+  .navbar-brand {
+    font-size: 1.1rem !important;
+  }
+
+  .sobre__texto {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
